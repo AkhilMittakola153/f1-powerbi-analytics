@@ -129,6 +129,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "round",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   }
 }

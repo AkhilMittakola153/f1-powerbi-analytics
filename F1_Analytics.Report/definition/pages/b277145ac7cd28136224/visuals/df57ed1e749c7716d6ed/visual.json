@@ -252,5 +252,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "38b8c45093cccc53245a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Driver"
+              }
+            },
+            "Property": "DriverName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ef2509d223c5c122e5e9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Total Points"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0c084574503747d92abf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Wins"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5fd5d3e7b965951c7635",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Podiums"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dd7c8069fa23825e1f8d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "DNF %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

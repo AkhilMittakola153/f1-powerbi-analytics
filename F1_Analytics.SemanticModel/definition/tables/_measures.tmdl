@@ -87,6 +87,62 @@ table _measures
 		formatString: 0.00
 		lineageTag: 3f716b6e-b7ce-44ab-9d8d-8b748fd98fe3
 
+	measure 'Quali Pos Gained' =
+			
+			SUMX (
+			    FILTER (
+			        fact_Results,
+			        fact_Results[StatusGroup] <> "DNF/Other"
+			            && NOT ISBLANK ( fact_Results[position] )
+			    ),
+			    VAR q =
+			        LOOKUPVALUE (
+			            fact_Qualifying[QualiPos],
+			            fact_Qualifying[RaceKey], fact_Results[RaceKey],
+			            fact_Qualifying[driverId], fact_Results[driverId]
+			        )
+			    RETURN
+			        IF ( NOT ISBLANK ( q ), q - fact_Results[position] )
+			)
+		formatString: 0
+		lineageTag: 5a0a2963-595c-4a89-89cf-e0bc67ca2e26
+
+	measure 'Avg Quali Pos Gained' =
+			
+			AVERAGEX (
+			    FILTER (
+			        fact_Results,
+			        fact_Results[StatusGroup] <> "DNF/Other"
+			            && NOT ISBLANK ( fact_Results[position] )
+			    ),
+			    VAR q =
+			        LOOKUPVALUE (
+			            fact_Qualifying[QualiPos],
+			            fact_Qualifying[RaceKey], fact_Results[RaceKey],
+			            fact_Qualifying[driverId], fact_Results[driverId]
+			        )
+			    RETURN
+			        IF ( NOT ISBLANK ( q ), q - fact_Results[position] )
+			)
+		formatString: 0.0
+		lineageTag: 727518a7-f7f6-4b01-a4b4-390e7bfaed7a
+
+	measure 'Avg Grid Drop' =
+			
+			AVERAGEX (
+			    FILTER ( fact_Results, fact_Results[grid] > 0 ),
+			    VAR q =
+			        LOOKUPVALUE (
+			            fact_Qualifying[QualiPos],
+			            fact_Qualifying[RaceKey], fact_Results[RaceKey],
+			            fact_Qualifying[driverId], fact_Results[driverId]
+			        )
+			    RETURN
+			        IF ( NOT ISBLANK ( q ), fact_Results[grid] - q )
+			)
+		formatString: 0.0
+		lineageTag: e2b76953-8877-4c24-8204-5e5854d9e2a1
+
 	partition _measures = m
 		mode: import
 		source =

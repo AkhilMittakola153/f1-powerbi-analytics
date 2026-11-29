@@ -129,6 +129,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "locality",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   }
 }

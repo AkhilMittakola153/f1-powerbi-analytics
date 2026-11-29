@@ -121,6 +121,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "constructorName",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   }
 }
