@@ -1,0 +1,52 @@
+table fact_Qualifying
+	lineageTag: 34209755-6866-45ec-a5e9-25129c72b562
+
+	column RaceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ef3da5f7-4d42-4d5c-8a62-d6d10b04bdae
+		summarizeBy: none
+		sourceColumn: RaceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: string
+		lineageTag: 311782fb-0d54-4d66-8fe4-63f6c9f086c8
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = Automatic
+
+	column constructorId
+		dataType: string
+		lineageTag: d2fba112-d98e-430a-b612-1767730652ff
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column QualiPos
+		dataType: int64
+		formatString: 0
+		lineageTag: dbbcdb3d-1a66-4710-93f5-27a326c1d6dc
+		summarizeBy: sum
+		sourceColumn: QualiPos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_Qualifying = m
+		mode: import
+		queryGroup: Staging
+		source =
+				let
+				    Combined = Table.Combine({hist_Qualifying, api_Qualifying}),
+				    Keep = Table.SelectColumns(Combined,
+				        {"RaceKey", "driverId", "constructorId", "QualiPos"})
+				in
+				    Keep
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

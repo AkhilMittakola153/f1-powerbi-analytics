@@ -79,6 +79,14 @@ table _measures
 		formatString: 0.0
 		lineageTag: 23df35f7-6db7-489f-8a72-8c938a36814d
 
+	measure Poles = CALCULATE ( COUNTROWS ( fact_Qualifying ), fact_Qualifying[QualiPos] = 1 )
+		formatString: 0
+		lineageTag: 126f99dc-c0c1-4a2f-997e-bfe06e03e805
+
+	measure 'Avg Quali Position' = AVERAGE ( fact_Qualifying[QualiPos] )
+		formatString: 0.00
+		lineageTag: 3f716b6e-b7ce-44ab-9d8d-8b748fd98fe3
+
 	partition _measures = m
 		mode: import
 		source =

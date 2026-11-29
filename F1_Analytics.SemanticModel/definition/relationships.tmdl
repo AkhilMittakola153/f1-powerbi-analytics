@@ -32,3 +32,15 @@ relationship AutoDetected_92eca510-1b2a-48aa-bdd6-fceb81318445
 	fromColumn: fact_Sprints.constructorId
 	toColumn: dim_Constructor.constructorId
 
+relationship AutoDetected_006954bd-fe7a-4500-944d-6ad77bbb2db2
+	fromColumn: fact_Qualifying.RaceKey
+	toColumn: dim_Race.RaceKey
+
+relationship AutoDetected_6fb7bd11-4017-48a4-827f-07eb1378037f
+	fromColumn: fact_Qualifying.driverId
+	toColumn: dim_Driver.driverId
+
+relationship AutoDetected_f41efde0-906e-454d-8f69-f415d9a146ee
+	fromColumn: fact_Qualifying.constructorId
+	toColumn: dim_Constructor.constructorId
+
