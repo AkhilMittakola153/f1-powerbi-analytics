@@ -104,6 +104,30 @@
           },
           "zIndex": 5,
           "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 1299.7931897520409,
+            "y": 275.17087816869378
+          },
+          "nodeIndex": "DriverA",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1576.938290812031,
+            "y": 275.17087816869378
+          },
+          "nodeIndex": "DriverB",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -1,0 +1,17 @@
+table DriverB
+	lineageTag: a7c462bb-2d5f-48d5-b2c4-87a810600d77
+
+	column 'Driver B'
+		lineageTag: 5fc3d563-0a7d-4d68-a2f0-3d8fd51b6ded
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Driver B]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DriverB = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( dim_Driver, "Driver B", dim_Driver[DriverName] ) )
+
+	annotation PBI_Id = 13b3a0383bd34afeac7ea88eb2bce2b2
+

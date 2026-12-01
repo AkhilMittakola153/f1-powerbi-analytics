@@ -143,6 +143,89 @@ table _measures
 		formatString: 0.0
 		lineageTag: e2b76953-8877-4c24-8204-5e5854d9e2a1
 
+	measure 'A Points' =
+			
+			CALCULATE ( [Total Points], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0.0
+		lineageTag: eed4b83f-0b40-4793-a9c5-7b0ee112f39e
+
+	measure 'B Points' =
+			
+			CALCULATE ( [Total Points], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0.0
+		lineageTag: c6f4bfa7-0bee-465d-89f3-a37172e0239a
+
+	measure 'A Wins' =
+			
+			CALCULATE ( [Wins], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: 8b305e71-f0e2-4b2c-b76a-030f9e0753eb
+
+	measure 'B Wins' =
+			
+			CALCULATE ( [Wins], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: 7500de71-c791-4c87-8dce-ce85ebd8e64e
+
+	measure 'A Race Pos' =
+			
+			CALCULATE ( MIN ( fact_Results[position] ), TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: adea38ba-97b4-4eba-8007-859d06e0dbdc
+
+	measure 'B Race Pos' =
+			
+			CALCULATE ( MIN ( fact_Results[position] ), TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: 280c8b62-ac7a-42c8-9985-800b26a0de3d
+
+	measure 'A Quali Pos' =
+			
+			CALCULATE ( MIN ( fact_Qualifying[QualiPos] ), TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: 3fc0fe3c-284c-4a79-b4f8-df429975fa47
+
+	measure 'B Quali Pos' =
+			
+			CALCULATE ( MIN ( fact_Qualifying[QualiPos] ), TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0
+		lineageTag: fec9b07f-f168-4794-852b-6b3be653b121
+
+	measure 'Races Together' =
+			
+			SUMX ( VALUES ( dim_Race[RaceKey] ),
+			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ), 1, 0 ) )
+		formatString: 0
+		lineageTag: 59747dd6-5c2e-4d71-ba63-587b844a2cbf
+
+	measure 'A Ahead in Race' =
+			
+			SUMX ( VALUES ( dim_Race[RaceKey] ),
+			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ) && [A Race Pos] < [B Race Pos], 1, 0 ) )
+		formatString: 0
+		lineageTag: 8abcb3b0-d37e-4208-b671-843591c019e8
+
+	measure 'B Ahead in Race' =
+			
+			SUMX ( VALUES ( dim_Race[RaceKey] ),
+			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ) && [B Race Pos] < [A Race Pos], 1, 0 ) )
+		formatString: 0
+		lineageTag: 6e0eb23e-7e9b-4e8f-b2df-6152212c525a
+
+	measure 'A Ahead in Quali' =
+			
+			SUMX ( VALUES ( dim_Race[RaceKey] ),
+			    IF ( NOT ISBLANK ( [A Quali Pos] ) && NOT ISBLANK ( [B Quali Pos] ) && [A Quali Pos] < [B Quali Pos], 1, 0 ) )
+		formatString: 0
+		lineageTag: 3288b0f4-23e5-4706-9cc2-6d407d813be4
+
+	measure 'B Ahead in Quali' =
+			
+			SUMX ( VALUES ( dim_Race[RaceKey] ),
+			    IF ( NOT ISBLANK ( [A Quali Pos] ) && NOT ISBLANK ( [B Quali Pos] ) && [B Quali Pos] < [A Quali Pos], 1, 0 ) )
+		formatString: 0
+		lineageTag: c2f47be2-f7af-4933-93c0-e3b7d0958c7d
+
 	partition _measures = m
 		mode: import
 		source =

@@ -31,6 +31,8 @@ ref table LocalDateTable_111469c7-c4ae-40c5-a5a2-bead08e55d5a
 ref table _measures
 ref table fact_Sprints
 ref table fact_Qualifying
+ref table DriverA
+ref table DriverB
 
 ref cultureInfo en-US
 
