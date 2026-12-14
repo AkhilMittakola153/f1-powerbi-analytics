@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "df57ed1e749c7716d6ed",
+  "name": "ff9cf6600b3d136fcad9",
   "position": {
-    "x": 0,
-    "y": 120,
-    "z": 1,
-    "height": 475,
-    "width": 955,
-    "tabOrder": 1
+    "x": 300,
+    "y": 225,
+    "z": 2000,
+    "height": 400,
+    "width": 790,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_Driver.DriverName",
-              "nativeQueryRef": "DriverName"
+              "nativeQueryRef": "Driver",
+              "displayName": "Driver"
             },
             {
               "field": {
@@ -123,13 +124,6 @@
       "grid": [
         {
           "properties": {
-            "gridHorizontal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "gridVertical": {
               "expr": {
                 "Literal": {
@@ -194,30 +188,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
             }
           }
         }
@@ -243,7 +213,7 @@
             "name": {
               "expr": {
                 "Literal": {
-                  "Value": "'BoldHeader'"
+                  "Value": "'None'"
                 }
               }
             }
@@ -252,79 +222,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "38b8c45093cccc53245a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_Driver"
-              }
-            },
-            "Property": "DriverName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ef2509d223c5c122e5e9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Total Points"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0c084574503747d92abf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Wins"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5fd5d3e7b965951c7635",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Podiums"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "dd7c8069fa23825e1f8d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "DNF %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

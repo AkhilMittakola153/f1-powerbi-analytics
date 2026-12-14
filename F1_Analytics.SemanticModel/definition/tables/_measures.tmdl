@@ -226,6 +226,79 @@ table _measures
 		formatString: 0
 		lineageTag: c2f47be2-f7af-4933-93c0-e3b7d0958c7d
 
+	measure Leader =
+			
+			VAR t = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@p", [Total Points] )
+			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_Driver[DriverName] )
+		lineageTag: d775cf14-6dce-4e25-af2d-e1c3b226f1a9
+
+	measure 'Leader Points' = MAXX ( VALUES ( dim_Driver[DriverName] ), [Total Points] )
+		formatString: 0.0
+		lineageTag: 333e7956-7ab0-4878-a717-8ff8fa9d1c5a
+
+	measure 'Leader Gap' =
+			
+			VAR t  = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@p", [Total Points] )
+			VAR p1 = MAXX ( t, [@p] )
+			VAR p2 = MINX ( TOPN ( 2, t, [@p], DESC ), [@p] )
+			RETURN p1 - p2
+		formatString: 0
+		lineageTag: ccc86f4d-2f1d-4f12-867c-2c24d7a777df
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Race Winners' =
+			
+			CALCULATE ( DISTINCTCOUNT ( fact_Results[driverId] ), fact_Results[position] = 1 )
+		formatString: 0
+		lineageTag: aeae4f36-db52-4161-a531-41eb6a793004
+
+	measure 'Rounds Total' = COUNTROWS ( dim_Race )
+		formatString: 0
+		lineageTag: e1086c7f-4112-41d7-b717-8d860e1f0260
+
+	measure 'Page Title' = "SEASON OVERVIEW  ·  " & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		lineageTag: 96794c65-500f-47a7-a677-b6124ec12f10
+
+	measure 'Leader Gap Text' =
+			
+			"+" & FORMAT ( [Leader Gap], "0" ) & " pts ahead"
+		lineageTag: b6691d4a-73bd-4ef6-bf05-c783b3434d77
+
+	measure 'Top Winner Text' =
+			
+			VAR t   = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@w", [Wins] )
+			VAR tp = TOPN ( 1, t, [@w], DESC )
+			RETURN "Most Wins : " & MAXX ( tp, dim_Driver[DriverName] ) & " (" & MAXX ( tp, [@w] ) & ")"
+		lineageTag: 173a11e7-3ded-48fd-9c2d-efa1b0a3a55a
+
+	measure 'Leader Team' =
+			
+			VAR ldr = [Leader]
+			RETURN
+			    CALCULATE (
+			        MAXX (
+			            TOPN ( 1, VALUES ( dim_Constructor[constructorName] ), [Total Points], DESC ),
+			            dim_Constructor[constructorName]
+			        ),
+			        dim_Driver[DriverName] = ldr
+			    )
+		lineageTag: dbc2769d-97e5-4052-90b6-9bc431a26d28
+
+	measure Measure
+		lineageTag: 515df503-579f-45c9-8003-40766ae098fa
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Races Text' = "of " & [Rounds Total]
+		lineageTag: e3bfb26d-392c-4e1f-9095-7d80ad552944
+
+	measure 'Team Colour' =
+			
+			VAR c = SELECTEDVALUE ( dim_Constructor[primary_color] )
+			RETURN IF ( ISBLANK ( c ) || c = "", "#9B9BA5", c )
+		lineageTag: b83bc3bc-25fb-48cb-b097-6180de741bf4
+
 	partition _measures = m
 		mode: import
 		source =
@@ -235,8 +308,6 @@ table _measures
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
 				in
 				    #"Removed Columns"
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 
