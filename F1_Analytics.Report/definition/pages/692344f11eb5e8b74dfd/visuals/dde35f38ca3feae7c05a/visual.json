@@ -4,10 +4,10 @@
   "position": {
     "x": 15,
     "y": 300,
-    "z": 8000,
+    "z": 5000,
     "height": 70,
     "width": 250,
-    "tabOrder": 7000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_Race"
+                      "Entity": "DriverA"
                     }
                   },
-                  "Property": "round"
+                  "Property": "Driver A"
                 }
               },
-              "queryRef": "dim_Race.round",
-              "nativeQueryRef": "round",
+              "queryRef": "DriverA.Driver A",
+              "nativeQueryRef": "Driver A",
               "active": true
             }
           ]
@@ -158,6 +158,47 @@
                 "Literal": {
                   "Value": "true"
                 }
+              }
+            },
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "DriverA",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Driver A"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Lewis Hamilton'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }

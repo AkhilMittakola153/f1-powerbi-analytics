@@ -382,6 +382,100 @@ table _measures
 		formatString: 0.0
 		lineageTag: 9f583608-28ec-4422-85a1-4dac59a42e80
 
+	measure 'Page Title 3' =
+			
+			"HEAD TO HEAD  ·  "
+			    & UPPER ( SELECTEDVALUE ( DriverA[Driver A] ) ) & " VS "
+			    & UPPER ( SELECTEDVALUE ( DriverB[Driver B] ) ) & "  ·  "
+			    & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		lineageTag: 1b045873-0faa-41ac-a428-4fff67e67b89
+
+	measure 'H2H Points' = FORMAT ( [A Points], "0" ) & "  –  " & FORMAT ( [B Points], "0" )
+		lineageTag: c3319828-4bde-429a-962c-446a80eee7c5
+
+	measure 'H2H Wins' = COALESCE ( [A Wins], 0 ) & "  –  " & COALESCE ( [B Wins], 0 )
+		lineageTag: 2d58230f-d662-4973-9e6a-98fa0989df19
+
+	measure 'H2H Race' = COALESCE ( [A Ahead in Race], 0 ) & "  –  " & COALESCE ( [B Ahead in Race], 0 )
+		lineageTag: 4e3e4a36-138e-4915-8831-d2c2df0ec37b
+
+	measure 'H2H Quali' = COALESCE ( [A Ahead in Quali], 0 ) & "  –  " & COALESCE ( [B Ahead in Quali], 0 )
+		lineageTag: 1a77895a-9293-4ed1-8f7d-8a0af1ec3b36
+
+	measure 'H2H Points Lead' =
+			
+			VAR a = [A Points]  VAR b = [B Points]
+			VAR an = SELECTEDVALUE ( DriverA[Driver A] )  VAR bn = SELECTEDVALUE ( DriverB[Driver B] )
+			RETURN SWITCH ( TRUE (), a > b, an & " +" & FORMAT ( a - b, "0" ),
+			                         b > a, bn & " +" & FORMAT ( b - a, "0" ), "Level" )
+		lineageTag: 93f3d246-5af0-44fb-99c0-3ad80f885c41
+
+	measure 'H2H Avg Finish' = FORMAT ( [A Avg Finish], "0.0" ) & "  –  " & FORMAT ( [B Avg Finish], "0.0" )
+		lineageTag: 9272ded6-32ee-4495-a96e-6029ea96aaeb
+
+	measure 'H2H Avg Quali' = FORMAT ( [A Avg Quali], "0.00" ) & "  –  " & FORMAT ( [B Avg Quali], "0.00" )
+		lineageTag: 36944c41-2738-4ff8-872c-027211270c03
+
+	measure 'A Cumulative Points' =
+			
+			VAR maxKey = MAX ( dim_Race[RaceKey] )
+			VAR yr     = MAX ( dim_Race[season] )
+			RETURN
+			    CALCULATE (
+			        [Total Points],
+			        REMOVEFILTERS ( dim_Race ),
+			        dim_Race[season] = yr,
+			        dim_Race[RaceKey] <= maxKey,
+			        TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] )
+			    )
+		lineageTag: d0b142ff-7d85-4640-943b-0dd481ce386d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'B Cumulative Points' =
+			
+			VAR maxKey = MAX ( dim_Race[RaceKey] )
+			VAR yr     = MAX ( dim_Race[season] )
+			RETURN
+			    CALCULATE (
+			        [Total Points],
+			        REMOVEFILTERS ( dim_Race ),
+			        dim_Race[season] = yr,
+			        dim_Race[RaceKey] <= maxKey,
+			        TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] )
+			    )
+		lineageTag: bd8a63a1-6df1-42a0-919e-b61f0988b526
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'H2H Wins Lead' =
+			
+			VAR a = [A Wins]  VAR b = [B Wins]
+			VAR an = SELECTEDVALUE ( DriverA[Driver A] )  VAR bn = SELECTEDVALUE ( DriverB[Driver B] )
+			RETURN SWITCH ( TRUE (), a > b, an & " +" & FORMAT ( a - b, "0" ),
+			                         b > a, bn & " +" & FORMAT ( b - a, "0" ), "Level" )
+		lineageTag: 60b2df1b-d4e7-480c-ad12-af169d155dd6
+
+	measure 'A Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		lineageTag: f9f0ab1a-4cf3-40b2-be6e-db0db8233643
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'B Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		lineageTag: 72adbe03-932e-4e10-a405-7f92edcf9486
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'A Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		lineageTag: 1ab404a1-d8d7-4de0-a1e3-80ebe6ac548b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'B Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		lineageTag: 45042380-2ede-4b26-9cd2-dcc6ad06df64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition _measures = m
 		mode: import
 		source =

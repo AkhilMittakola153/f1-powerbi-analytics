@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e3c71ac025eea40886e8",
+  "position": {
+    "x": 300,
+    "y": 220,
+    "z": 12008,
+    "height": 400,
+    "width": 1180,
+    "tabOrder": 12008
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Race"
+                    }
+                  },
+                  "Property": "RaceLabel"
+                }
+              },
+              "queryRef": "dim_Race.RaceLabel",
+              "nativeQueryRef": "RaceLabel",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "A Cumulative Points"
+                }
+              },
+              "queryRef": "_measures.A Cumulative Points",
+              "nativeQueryRef": "Driver A",
+              "displayName": "Driver A"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "B Cumulative Points"
+                }
+              },
+              "queryRef": "_measures.B Cumulative Points",
+              "nativeQueryRef": "Driver B",
+              "displayName": "Driver B"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_Race"
+                  }
+                },
+                "Property": "RaceLabel"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Points Progression'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

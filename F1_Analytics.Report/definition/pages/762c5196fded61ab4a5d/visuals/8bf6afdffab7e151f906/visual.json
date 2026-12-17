@@ -238,37 +238,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "71cbf9475a90320d6d9a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_Constructor"
-              }
-            },
-            "Property": "constructorName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "23c595958c08969e21c9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Points"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

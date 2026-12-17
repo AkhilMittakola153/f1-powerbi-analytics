@@ -4,10 +4,10 @@
   "position": {
     "x": 300.0008516557607,
     "y": 225.00063874182055,
-    "z": 14004,
+    "z": 14000,
     "height": 400,
     "width": 790.11852209336985,
-    "tabOrder": 14004
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -519,62 +519,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "74868afc87699c297a23",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_Driver"
-              }
-            },
-            "Property": "DriverName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "92b737b49dca63e220e3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Quali Position"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e94841924f8fbcd47b76",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Finish"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "72b081a7c4e953156bde",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Driver Team Colour"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

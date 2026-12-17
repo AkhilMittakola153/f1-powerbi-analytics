@@ -4,10 +4,10 @@
   "position": {
     "x": 300.0008516557607,
     "y": 640,
-    "z": 14001,
+    "z": 11000,
     "height": 420,
     "width": 1600,
-    "tabOrder": 14001
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -405,121 +405,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7d1870fc37ddc6a9b2c5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_Driver"
-              }
-            },
-            "Property": "DriverName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "62d7a14c7f7a8a45ff17",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Poles"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d197477dfdba5302069e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Quali Position"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2b0cbfc6836d87006cba",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Finish"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f699510a1f87af87fde3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Quali Pos Gained"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "33e758c4012a8169f535",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Avg Grid Drop"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7990851b8978f3ebc807",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Wins"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "bc7b8d2981c95288fbdc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Races"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
