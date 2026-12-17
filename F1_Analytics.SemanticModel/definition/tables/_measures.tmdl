@@ -299,6 +299,89 @@ table _measures
 			RETURN IF ( ISBLANK ( c ) || c = "", "#9B9BA5", c )
 		lineageTag: b83bc3bc-25fb-48cb-b097-6180de741bf4
 
+	measure 'Page Title 2' = "QUALI VS RACE ·  " & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		lineageTag: 746f7e50-91b8-4852-aca5-34c5bd722ea1
+
+	measure 'Pole Leader' =
+			
+			VAR t = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@p", [Poles] )
+			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_Driver[DriverName] )
+		lineageTag: 6ed161f6-dfb9-4ca7-aeac-90797e45dd36
+
+	measure 'Pole Leader Text' =
+			
+			MAXX ( VALUES ( dim_Driver[DriverName] ), [Poles] ) & " poles"
+		lineageTag: dc0b6dbe-66e8-4e32-a38d-8f76715c3caa
+
+	measure 'Pole Conversions' = ```
+			
+			SUMX (
+			    FILTER ( fact_Results, fact_Results[position] = 1 ),
+			    VAR qp = LOOKUPVALUE ( fact_Qualifying[QualiPos],
+			        fact_Qualifying[RaceKey], fact_Results[RaceKey],
+			        fact_Qualifying[driverId], fact_Results[driverId] )
+			    RETURN IF ( qp = 1, 1, 0 )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 50766029-2373-4174-bf25-46e914a081a0
+
+	measure 'Pole Win %' = DIVIDE ( [Pole Conversions], [Poles] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 268a1a33-77d1-44d1-ade0-3a9ce1f054ff
+
+	measure 'Pole Win Text' = [Pole Conversions] & " of " & [Poles] & " poles won"
+		lineageTag: ecfbad0a-27c3-402a-bff6-0d9957250b80
+
+	measure 'Best Qualifier' =
+			
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ),
+			            "@q", [Avg Quali Position], "@r", [Races] ),
+			            [@r] > 4 && NOT ISBLANK ( [@q] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@q], ASC ), dim_Driver[DriverName] )
+		lineageTag: b6677291-1f88-435e-af1e-8ca6d14a2563
+
+	measure 'Best Qualifier Text' =
+			
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ),
+			            "@q", [Avg Quali Position], "@r", [Races] ),
+			            [@r] > 4 && NOT ISBLANK ( [@q] ) )
+			RETURN "avg P" & FORMAT ( MINX ( t, [@q] ), "0.00" )
+		lineageTag: 798b1ff1-1db0-4b30-beaf-75801c0f64bf
+
+	measure 'Biggest Gainer' =
+			
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ),
+			            "@g", [Avg Quali Pos Gained], "@r", [Races] ),
+			            [@r] > 4 && NOT ISBLANK ( [@g] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@g], DESC ), dim_Driver[DriverName] )
+		lineageTag: fe6f57e4-9d46-4eae-a5eb-929fd634db9e
+
+	measure 'Biggest Gainer Text' =
+			
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ),
+			            "@g", [Avg Quali Pos Gained], "@r", [Races] ),
+			            [@r] > 4 && NOT ISBLANK ( [@g] ) )
+			RETURN "+" & FORMAT ( MAXX ( t, [@g] ), "0.0" ) & " places / race"
+		lineageTag: 4559d5a2-59d7-4b16-b9a0-45d921ca18f1
+
+	measure 'Driver Team Colour' =
+			
+			VAR t = ADDCOLUMNS ( VALUES ( dim_Constructor[constructorId] ),
+			            "@n", CALCULATE ( COUNTROWS ( fact_Results ) ) )
+			VAR topTeam = MAXX ( TOPN ( 1, t, [@n], DESC ), dim_Constructor[constructorId] )
+			VAR c = CALCULATE ( SELECTEDVALUE ( dim_Constructor[primary_color] ),
+			            dim_Constructor[constructorId] = topTeam )
+			RETURN IF ( ISBLANK ( c ) || c = "", "#9B9BA5", c )
+		lineageTag: f409a685-5230-4f33-999c-0850091e96d1
+
+	measure 'Avg Gained 5+ Races' =
+			
+			IF ( [Races] > 4, [Avg Quali Pos Gained] )
+		formatString: 0.0
+		lineageTag: 9f583608-28ec-4422-85a1-4dac59a42e80
+
 	partition _measures = m
 		mode: import
 		source =

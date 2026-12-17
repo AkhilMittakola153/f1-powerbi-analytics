@@ -514,6 +514,80 @@
     }
   },
   "visualStyles": {
+    "report": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#15151E"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#38384A"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#2A2A38"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#1F1F2B"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#E10600"
+              }
+            },
+            "transparency": 0
+          },
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#1F1F2B"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#2A2A38"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#38384A"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
     "page": {
       "*": {
         "background": [

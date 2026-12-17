@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "8f8ccdd82a8abe056831",
+  "name": "bf10d94bd2acba976ace",
   "position": {
-    "x": 5,
-    "y": 0,
-    "z": 0,
-    "height": 100,
-    "width": 280,
-    "tabOrder": 0
+    "x": 15,
+    "y": 400,
+    "z": 7000,
+    "height": 70,
+    "width": 250,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -23,32 +23,15 @@
                       "Entity": "dim_Race"
                     }
                   },
-                  "Property": "season"
+                  "Property": "locality"
                 }
               },
-              "queryRef": "dim_Race.season",
-              "nativeQueryRef": "Sum of season",
+              "queryRef": "dim_Race.locality",
+              "nativeQueryRef": "locality",
               "active": true
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_Race"
-                  }
-                },
-                "Property": "season"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {
@@ -112,7 +95,19 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Season'"
+                  "Value": "'Locality'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
@@ -158,45 +153,11 @@
       "general": [
         {
           "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "dim_Race",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "season"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "2026L"
-                              }
-                            }
-                          ]
-                        ]
-                      }
-                    }
-                  }
-                ]
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
               }
             }
           }
@@ -204,7 +165,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "season",
+      "groupName": "locality",
       "fieldChanges": true,
       "filterChanges": true
     },

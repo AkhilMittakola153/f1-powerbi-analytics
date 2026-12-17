@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "543ffc93ce42fd147f24",
+  "name": "2e718ff91f5d46813d19",
   "position": {
-    "x": 1367.5,
-    "y": 0,
-    "z": 1000,
-    "height": 100,
-    "width": 280,
-    "tabOrder": 1000
+    "x": 15,
+    "y": 500,
+    "z": 5000,
+    "height": 70,
+    "width": 250,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -98,6 +98,18 @@
                   "Value": "'Constructor'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -140,7 +152,15 @@
       ],
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ]
     },

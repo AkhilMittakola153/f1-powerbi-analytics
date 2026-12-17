@@ -427,6 +427,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "cbcf8b6f1afe55a2d46a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Race"
+              }
+            },
+            "Property": "round"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d6416877cc3f8e98c3fa",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Cumulative Points"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

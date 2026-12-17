@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e067acd8691e821d4bb5",
+  "name": "dde35f38ca3feae7c05a",
   "position": {
-    "x": 432.5,
-    "y": 0,
-    "z": 3000,
-    "height": 100,
-    "width": 280,
-    "tabOrder": 3000
+    "x": 15,
+    "y": 300,
+    "z": 8000,
+    "height": 70,
+    "width": 250,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "slicer",
@@ -96,6 +96,18 @@
               "expr": {
                 "Literal": {
                   "Value": "'Round'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
