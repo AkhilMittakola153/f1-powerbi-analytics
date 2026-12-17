@@ -1,0 +1,40 @@
+name: Best Practice Analyzer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "F1_Analytics.SemanticModel/**"
+      - "bpa/**"
+      - ".github/workflows/bpa.yml"
+  workflow_dispatch:
+
+jobs:
+  bpa:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Tabular Editor 2 (portable)
+        shell: pwsh
+        run: |
+          $rel   = Invoke-RestMethod "https://api.github.com/repos/TabularEditor/TabularEditor/releases/latest"
+          $asset = $rel.assets | Where-Object { $_.name -like "*Portable*.zip" } | Select-Object -First 1
+          if (-not $asset) { throw "Portable zip not found in release $($rel.tag_name)" }
+          Write-Host "Tabular Editor $($rel.tag_name): $($asset.name)"
+          Invoke-WebRequest $asset.browser_download_url -OutFile te2.zip
+          Expand-Archive te2.zip -DestinationPath te2
+
+      - name: Run Best Practice Analyzer
+        shell: pwsh
+        run: |
+          $model = "F1_Analytics.SemanticModel/definition/database.tmdl"
+          $rules = "bpa/BPARules.json"
+          if (-not (Test-Path $model)) { throw "Model not found: $model" }
+          if (-not (Test-Path $rules)) { throw "Rules not found: $rules" }
+          $p = Start-Process -FilePath ".\te2\TabularEditor.exe" -Wait -NoNewWindow -PassThru `
+               -ArgumentList "`"$model`" -A `"$rules`" -G"
+          Write-Host "Tabular Editor exit code: $($p.ExitCode)"
+          # Report-only for now: violations show as annotations, the run stays green.
+          exit 0
