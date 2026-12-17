@@ -64,13 +64,12 @@ table fact_Results
 
 	column points
 		dataType: double
+		formatString: 0.0
 		lineageTag: 988391bd-e2d6-420a-8e35-f0abb63e1fc9
 		summarizeBy: sum
 		sourceColumn: points
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column laps
 		dataType: int64

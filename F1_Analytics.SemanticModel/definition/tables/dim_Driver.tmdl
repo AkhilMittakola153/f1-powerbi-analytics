@@ -48,11 +48,6 @@ table dim_Driver
 		summarizeBy: none
 		sourceColumn: date_of_birth
 
-		variation Variation
-			isDefault
-			relationship: 2ec0ce2d-ec16-4e9c-8287-7d6f0a85c0a4
-			defaultHierarchy: LocalDateTable_42f82e2e-9f30-4c6b-8107-8c60734f8f75.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

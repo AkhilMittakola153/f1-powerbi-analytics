@@ -34,11 +34,6 @@ table dim_Race
 		summarizeBy: none
 		sourceColumn: date
 
-		variation Variation
-			isDefault
-			relationship: 28040305-d0fd-4e4d-b84d-1e49d70f0036
-			defaultHierarchy: LocalDateTable_111469c7-c4ae-40c5-a5a2-bead08e55d5a.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

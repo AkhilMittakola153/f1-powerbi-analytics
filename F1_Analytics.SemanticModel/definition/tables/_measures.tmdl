@@ -71,9 +71,8 @@ table _measures
 		lineageTag: d49b1ed9-a3b1-426a-bf2b-c037a7ed7a76
 
 	measure 'Sprint Points' = SUM ( fact_Sprints[points] )
+		formatString: 0
 		lineageTag: bbd40ec8-e969-4e28-98d5-cc629329673f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Total Points' = [Points] + [Sprint Points]
 		formatString: 0.0
@@ -284,11 +283,6 @@ table _measures
 			        dim_Driver[DriverName] = ldr
 			    )
 		lineageTag: dbc2769d-97e5-4052-90b6-9bc431a26d28
-
-	measure Measure
-		lineageTag: 515df503-579f-45c9-8003-40766ae098fa
-
-		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
 
 	measure 'Races Text' = "of " & [Rounds Total]
 		lineageTag: e3bfb26d-392c-4e1f-9095-7d80ad552944

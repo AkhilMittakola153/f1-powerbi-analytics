@@ -1,13 +1,3 @@
-relationship 2ec0ce2d-ec16-4e9c-8287-7d6f0a85c0a4
-	joinOnDateBehavior: datePartOnly
-	fromColumn: dim_Driver.date_of_birth
-	toColumn: LocalDateTable_42f82e2e-9f30-4c6b-8107-8c60734f8f75.Date
-
-relationship 28040305-d0fd-4e4d-b84d-1e49d70f0036
-	joinOnDateBehavior: datePartOnly
-	fromColumn: dim_Race.date
-	toColumn: LocalDateTable_111469c7-c4ae-40c5-a5a2-bead08e55d5a.Date
-
 relationship AutoDetected_edd36b8b-3210-44f4-9ac9-fc809fb2f51b
 	fromColumn: fact_Results.RaceKey
 	toColumn: dim_Race.RaceKey
