@@ -229,7 +229,10 @@ table _measures
 			
 			VAR t = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@p", [Total Points] )
 			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_Driver[DriverName] )
+		isHidden
 		lineageTag: d775cf14-6dce-4e25-af2d-e1c3b226f1a9
+
+		changedProperty = IsHidden
 
 	measure 'Leader Points' = MAXX ( VALUES ( dim_Driver[DriverName] ), [Total Points] )
 		formatString: 0.0
@@ -242,7 +245,10 @@ table _measures
 			VAR p2 = MINX ( TOPN ( 2, t, [@p], DESC ), [@p] )
 			RETURN p1 - p2
 		formatString: 0
+		isHidden
 		lineageTag: ccc86f4d-2f1d-4f12-867c-2c24d7a777df
+
+		changedProperty = IsHidden
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
@@ -257,19 +263,28 @@ table _measures
 		lineageTag: e1086c7f-4112-41d7-b717-8d860e1f0260
 
 	measure 'Page Title' = "SEASON OVERVIEW  ·  " & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		isHidden
 		lineageTag: 96794c65-500f-47a7-a677-b6124ec12f10
+
+		changedProperty = IsHidden
 
 	measure 'Leader Gap Text' =
 			
 			"+" & FORMAT ( [Leader Gap], "0" ) & " pts ahead"
+		isHidden
 		lineageTag: b6691d4a-73bd-4ef6-bf05-c783b3434d77
+
+		changedProperty = IsHidden
 
 	measure 'Top Winner Text' =
 			
 			VAR t   = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@w", [Wins] )
 			VAR tp = TOPN ( 1, t, [@w], DESC )
 			RETURN "Most Wins : " & MAXX ( tp, dim_Driver[DriverName] ) & " (" & MAXX ( tp, [@w] ) & ")"
+		isHidden
 		lineageTag: 173a11e7-3ded-48fd-9c2d-efa1b0a3a55a
+
+		changedProperty = IsHidden
 
 	measure 'Leader Team' =
 			
@@ -285,27 +300,42 @@ table _measures
 		lineageTag: dbc2769d-97e5-4052-90b6-9bc431a26d28
 
 	measure 'Races Text' = "of " & [Rounds Total]
+		isHidden
 		lineageTag: e3bfb26d-392c-4e1f-9095-7d80ad552944
+
+		changedProperty = IsHidden
 
 	measure 'Team Colour' =
 			
 			VAR c = SELECTEDVALUE ( dim_Constructor[primary_color] )
 			RETURN IF ( ISBLANK ( c ) || c = "", "#9B9BA5", c )
+		isHidden
 		lineageTag: b83bc3bc-25fb-48cb-b097-6180de741bf4
 
+		changedProperty = IsHidden
+
 	measure 'Page Title 2' = "QUALI VS RACE ·  " & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		isHidden
 		lineageTag: 746f7e50-91b8-4852-aca5-34c5bd722ea1
+
+		changedProperty = IsHidden
 
 	measure 'Pole Leader' =
 			
 			VAR t = ADDCOLUMNS ( VALUES ( dim_Driver[DriverName] ), "@p", [Poles] )
 			RETURN MAXX ( TOPN ( 1, t, [@p], DESC ), dim_Driver[DriverName] )
+		isHidden
 		lineageTag: 6ed161f6-dfb9-4ca7-aeac-90797e45dd36
+
+		changedProperty = IsHidden
 
 	measure 'Pole Leader Text' =
 			
 			MAXX ( VALUES ( dim_Driver[DriverName] ), [Poles] ) & " poles"
+		isHidden
 		lineageTag: dc0b6dbe-66e8-4e32-a38d-8f76715c3caa
+
+		changedProperty = IsHidden
 
 	measure 'Pole Conversions' = ```
 			
@@ -326,7 +356,10 @@ table _measures
 		lineageTag: 268a1a33-77d1-44d1-ade0-3a9ce1f054ff
 
 	measure 'Pole Win Text' = [Pole Conversions] & " of " & [Poles] & " poles won"
+		isHidden
 		lineageTag: ecfbad0a-27c3-402a-bff6-0d9957250b80
+
+		changedProperty = IsHidden
 
 	measure 'Best Qualifier' =
 			
@@ -334,7 +367,10 @@ table _measures
 			            "@q", [Avg Quali Position], "@r", [Races] ),
 			            [@r] > 4 && NOT ISBLANK ( [@q] ) )
 			RETURN MAXX ( TOPN ( 1, t, [@q], ASC ), dim_Driver[DriverName] )
+		isHidden
 		lineageTag: b6677291-1f88-435e-af1e-8ca6d14a2563
+
+		changedProperty = IsHidden
 
 	measure 'Best Qualifier Text' =
 			
@@ -342,7 +378,10 @@ table _measures
 			            "@q", [Avg Quali Position], "@r", [Races] ),
 			            [@r] > 4 && NOT ISBLANK ( [@q] ) )
 			RETURN "avg P" & FORMAT ( MINX ( t, [@q] ), "0.00" )
+		isHidden
 		lineageTag: 798b1ff1-1db0-4b30-beaf-75801c0f64bf
+
+		changedProperty = IsHidden
 
 	measure 'Biggest Gainer' =
 			
@@ -350,7 +389,10 @@ table _measures
 			            "@g", [Avg Quali Pos Gained], "@r", [Races] ),
 			            [@r] > 4 && NOT ISBLANK ( [@g] ) )
 			RETURN MAXX ( TOPN ( 1, t, [@g], DESC ), dim_Driver[DriverName] )
+		isHidden
 		lineageTag: fe6f57e4-9d46-4eae-a5eb-929fd634db9e
+
+		changedProperty = IsHidden
 
 	measure 'Biggest Gainer Text' =
 			
@@ -358,7 +400,10 @@ table _measures
 			            "@g", [Avg Quali Pos Gained], "@r", [Races] ),
 			            [@r] > 4 && NOT ISBLANK ( [@g] ) )
 			RETURN "+" & FORMAT ( MAXX ( t, [@g] ), "0.0" ) & " places / race"
+		isHidden
 		lineageTag: 4559d5a2-59d7-4b16-b9a0-45d921ca18f1
+
+		changedProperty = IsHidden
 
 	measure 'Driver Team Colour' =
 			
@@ -368,7 +413,10 @@ table _measures
 			VAR c = CALCULATE ( SELECTEDVALUE ( dim_Constructor[primary_color] ),
 			            dim_Constructor[constructorId] = topTeam )
 			RETURN IF ( ISBLANK ( c ) || c = "", "#9B9BA5", c )
+		isHidden
 		lineageTag: f409a685-5230-4f33-999c-0850091e96d1
+
+		changedProperty = IsHidden
 
 	measure 'Avg Gained 5+ Races' =
 			
@@ -382,19 +430,34 @@ table _measures
 			    & UPPER ( SELECTEDVALUE ( DriverA[Driver A] ) ) & " VS "
 			    & UPPER ( SELECTEDVALUE ( DriverB[Driver B] ) ) & "  ·  "
 			    & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
+		isHidden
 		lineageTag: 1b045873-0faa-41ac-a428-4fff67e67b89
 
+		changedProperty = IsHidden
+
 	measure 'H2H Points' = FORMAT ( [A Points], "0" ) & "  –  " & FORMAT ( [B Points], "0" )
+		isHidden
 		lineageTag: c3319828-4bde-429a-962c-446a80eee7c5
 
+		changedProperty = IsHidden
+
 	measure 'H2H Wins' = COALESCE ( [A Wins], 0 ) & "  –  " & COALESCE ( [B Wins], 0 )
+		isHidden
 		lineageTag: 2d58230f-d662-4973-9e6a-98fa0989df19
 
+		changedProperty = IsHidden
+
 	measure 'H2H Race' = COALESCE ( [A Ahead in Race], 0 ) & "  –  " & COALESCE ( [B Ahead in Race], 0 )
+		isHidden
 		lineageTag: 4e3e4a36-138e-4915-8831-d2c2df0ec37b
 
+		changedProperty = IsHidden
+
 	measure 'H2H Quali' = COALESCE ( [A Ahead in Quali], 0 ) & "  –  " & COALESCE ( [B Ahead in Quali], 0 )
+		isHidden
 		lineageTag: 1a77895a-9293-4ed1-8f7d-8a0af1ec3b36
+
+		changedProperty = IsHidden
 
 	measure 'H2H Points Lead' =
 			
@@ -402,13 +465,22 @@ table _measures
 			VAR an = SELECTEDVALUE ( DriverA[Driver A] )  VAR bn = SELECTEDVALUE ( DriverB[Driver B] )
 			RETURN SWITCH ( TRUE (), a > b, an & " +" & FORMAT ( a - b, "0" ),
 			                         b > a, bn & " +" & FORMAT ( b - a, "0" ), "Level" )
+		isHidden
 		lineageTag: 93f3d246-5af0-44fb-99c0-3ad80f885c41
 
+		changedProperty = IsHidden
+
 	measure 'H2H Avg Finish' = FORMAT ( [A Avg Finish], "0.0" ) & "  –  " & FORMAT ( [B Avg Finish], "0.0" )
+		isHidden
 		lineageTag: 9272ded6-32ee-4495-a96e-6029ea96aaeb
 
+		changedProperty = IsHidden
+
 	measure 'H2H Avg Quali' = FORMAT ( [A Avg Quali], "0.00" ) & "  –  " & FORMAT ( [B Avg Quali], "0.00" )
+		isHidden
 		lineageTag: 36944c41-2738-4ff8-872c-027211270c03
+
+		changedProperty = IsHidden
 
 	measure 'A Cumulative Points' =
 			
@@ -422,9 +494,8 @@ table _measures
 			        dim_Race[RaceKey] <= maxKey,
 			        TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] )
 			    )
+		formatString: 0.0
 		lineageTag: d0b142ff-7d85-4640-943b-0dd481ce386d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'B Cumulative Points' =
 			
@@ -438,9 +509,8 @@ table _measures
 			        dim_Race[RaceKey] <= maxKey,
 			        TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] )
 			    )
+		formatString: 0.0
 		lineageTag: bd8a63a1-6df1-42a0-919e-b61f0988b526
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'H2H Wins Lead' =
 			
@@ -448,27 +518,26 @@ table _measures
 			VAR an = SELECTEDVALUE ( DriverA[Driver A] )  VAR bn = SELECTEDVALUE ( DriverB[Driver B] )
 			RETURN SWITCH ( TRUE (), a > b, an & " +" & FORMAT ( a - b, "0" ),
 			                         b > a, bn & " +" & FORMAT ( b - a, "0" ), "Level" )
+		isHidden
 		lineageTag: 60b2df1b-d4e7-480c-ad12-af169d155dd6
 
+		changedProperty = IsHidden
+
 	measure 'A Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0.0
 		lineageTag: f9f0ab1a-4cf3-40b2-be6e-db0db8233643
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'B Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0.0
 		lineageTag: 72adbe03-932e-4e10-a405-7f92edcf9486
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'A Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
+		formatString: 0.00
 		lineageTag: 1ab404a1-d8d7-4de0-a1e3-80ebe6ac548b
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'B Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
+		formatString: 0.00
 		lineageTag: 45042380-2ede-4b26-9cd2-dcc6ad06df64
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition _measures = m
 		mode: import

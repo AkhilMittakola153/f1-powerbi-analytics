@@ -30,29 +30,28 @@ table fact_Sprints
 		dataType: int64
 		formatString: 0
 		lineageTag: 2a77a480-8c94-4aea-829c-8f637d429630
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: grid
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column position
 		dataType: int64
 		formatString: 0
 		lineageTag: 03c5332e-9a6c-4268-9339-ab91ec05765d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: position
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column points
 		dataType: double
+		formatString: 0
 		lineageTag: c779c3e6-b659-4b69-92f0-f479ca149d30
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: points
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation SummarizationSetBy = User
 
 	column StatusText
 		dataType: string

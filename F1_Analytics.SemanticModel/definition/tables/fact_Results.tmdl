@@ -39,55 +39,55 @@ table fact_Results
 		dataType: int64
 		formatString: 0
 		lineageTag: 16e37054-6c30-4892-b502-f274edaa5b09
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: number
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column grid
 		dataType: int64
 		formatString: 0
 		lineageTag: 98740658-e6ed-4037-9ada-241d579a16e6
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: grid
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column position
 		dataType: int64
 		formatString: 0
 		lineageTag: ee93f54b-3ab9-49a7-86aa-8a46b62fabd7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: position
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column points
 		dataType: double
 		formatString: 0.0
 		lineageTag: 988391bd-e2d6-420a-8e35-f0abb63e1fc9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: points
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column laps
 		dataType: int64
 		formatString: 0
 		lineageTag: d7d10fc3-5dd2-4c43-a29a-b17f93b7e4fa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: laps
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column fastestLapRank
 		dataType: int64
 		formatString: 0
 		lineageTag: 68f47e68-a826-4754-8205-5b0ddcbe4022
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fastestLapRank
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column StatusText
 		dataType: string

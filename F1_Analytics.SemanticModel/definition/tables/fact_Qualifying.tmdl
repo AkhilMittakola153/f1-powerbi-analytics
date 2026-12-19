@@ -30,10 +30,10 @@ table fact_Qualifying
 		dataType: int64
 		formatString: 0
 		lineageTag: dbbcdb3d-1a66-4710-93f5-27a326c1d6dc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: QualiPos
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition fact_Qualifying = m
 		mode: import

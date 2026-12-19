@@ -5,19 +5,19 @@ table dim_Race
 		dataType: int64
 		formatString: 0
 		lineageTag: 7c58b855-263e-46a0-a8b1-e7b228cb55bc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: season
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column round
 		dataType: int64
 		formatString: 0
 		lineageTag: ed40f5df-8225-45bb-be33-a5848c377ace
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: round
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column raceName
 		dataType: string
@@ -73,20 +73,20 @@ table dim_Race
 	column lat
 		dataType: double
 		lineageTag: c48192ac-cfaa-4bb4-b151-8c5a4850397e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: lat
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column long
 		dataType: double
 		lineageTag: 86456e26-6186-4f03-8b5e-d845b4f9c1d4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: long
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
