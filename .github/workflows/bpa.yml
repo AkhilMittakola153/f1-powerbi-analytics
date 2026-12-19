@@ -37,4 +37,4 @@ jobs:
                -ArgumentList "`"$model`" -A `"$rules`" -G"
           Write-Host "Tabular Editor exit code: $($p.ExitCode)"
           # Report-only for now: violations show as annotations, the run stays green.
-          exit 0
+          exit $p.ExitCode
