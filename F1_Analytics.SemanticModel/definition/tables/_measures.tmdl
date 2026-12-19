@@ -297,7 +297,10 @@ table _measures
 			        ),
 			        dim_Driver[DriverName] = ldr
 			    )
+		isHidden
 		lineageTag: dbc2769d-97e5-4052-90b6-9bc431a26d28
+
+		changedProperty = IsHidden
 
 	measure 'Races Text' = "of " & [Rounds Total]
 		isHidden
