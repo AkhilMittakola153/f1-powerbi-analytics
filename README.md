@@ -1,5 +1,5 @@
 # F1 Analytics: Power BI (PBIP + TMDL)
-
+![Best Practice Analyzer](https://github.com/AkhilMittakola153/f1-powerbi-analytics/actions/workflows/bpa.yml/badge.svg)
 A Formula 1 analytics report built in Power BI Desktop and stored as a **Power BI Project (PBIP)**, with the semantic model in **TMDL**. That makes every query, measure and visual diffable in Git. It combines the full race history (1950 onwards) from the Jolpica-F1 CSV dump with the current season pulled live from the Jolpica-F1 API.
 
 > Data: [Jolpica-F1](https://github.com/jolpica/jolpica-f1), licensed **CC BY-NC-SA 4.0**. This project is non-commercial.

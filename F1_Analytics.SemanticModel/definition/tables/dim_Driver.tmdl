@@ -3,9 +3,12 @@ table dim_Driver
 
 	column driverId
 		dataType: string
+		isHidden
 		lineageTag: e6910707-dcb8-4cdd-8c5c-f73e7e596150
 		summarizeBy: none
 		sourceColumn: driverId
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -43,7 +46,7 @@ table dim_Driver
 
 	column date_of_birth
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: d54d0cb7-1a71-435e-aed4-f52d9178bb6a
 		summarizeBy: none
 		sourceColumn: date_of_birth
@@ -51,6 +54,8 @@ table dim_Driver
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column DriverName
 		dataType: string

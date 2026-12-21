@@ -55,19 +55,25 @@ table fact_Results
 
 	column position
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: ee93f54b-3ab9-49a7-86aa-8a46b62fabd7
 		summarizeBy: none
 		sourceColumn: position
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = User
 
 	column points
 		dataType: double
+		isHidden
 		formatString: 0.0
 		lineageTag: 988391bd-e2d6-420a-8e35-f0abb63e1fc9
 		summarizeBy: none
 		sourceColumn: points
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = User
 

@@ -3,26 +3,35 @@ table fact_Sprints
 
 	column RaceKey
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: da85c08f-c0e6-471a-b457-ee05e5a3937d
 		summarizeBy: none
 		sourceColumn: RaceKey
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column driverId
 		dataType: string
+		isHidden
 		lineageTag: ea18e8c6-9395-4c41-9832-6dd592c87c76
 		summarizeBy: none
 		sourceColumn: driverId
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column constructorId
 		dataType: string
+		isHidden
 		lineageTag: 8ba91a02-0bdd-454d-b906-641e6f64a3b0
 		summarizeBy: none
 		sourceColumn: constructorId
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -46,10 +55,13 @@ table fact_Sprints
 
 	column points
 		dataType: double
-		formatString: 0
+		isHidden
+		formatString: 0.0
 		lineageTag: c779c3e6-b659-4b69-92f0-f479ca149d30
 		summarizeBy: none
 		sourceColumn: points
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = User
 

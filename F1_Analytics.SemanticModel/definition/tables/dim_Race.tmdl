@@ -29,7 +29,7 @@ table dim_Race
 
 	column date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: 13d033a0-ce03-46b6-90e0-372e144a0856
 		summarizeBy: none
 		sourceColumn: date
@@ -37,6 +37,8 @@ table dim_Race
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column circuitId
 		dataType: string
@@ -65,6 +67,7 @@ table dim_Race
 	column country
 		dataType: string
 		lineageTag: 69658402-2383-45e0-8f97-8e4ca6a6a8a8
+		dataCategory: County
 		summarizeBy: none
 		sourceColumn: country
 
@@ -100,10 +103,13 @@ table dim_Race
 
 	column RaceKey
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 9d962c04-186a-4125-8154-15ef809264f9
 		summarizeBy: none
 		sourceColumn: RaceKey
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

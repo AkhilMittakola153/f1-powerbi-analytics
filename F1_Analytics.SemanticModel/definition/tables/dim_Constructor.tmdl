@@ -3,9 +3,12 @@ table dim_Constructor
 
 	column constructorId
 		dataType: string
+		isHidden
 		lineageTag: 3103a5f7-8d9d-4e87-9234-4b98c2ab181c
 		summarizeBy: none
 		sourceColumn: constructorId
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
