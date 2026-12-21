@@ -21,6 +21,8 @@ annotation PBI_ProTooling = ["DevMode"]
 
 annotation PBI_QueryOrder = ["BaseUrl","CurrentSeason","api_Races","api_Results","HistoryUrl","HistCsv","hist_Results","fact_Results","dim_Driver","dim_Constructor","dim_Race","_measures","hist_Sprints","api_Sprints","fact_Sprints","hist_Qualifying","api_Qualifying","fact_Qualifying"]
 
+annotation __TEdtr = 1
+
 ref table fact_Results
 ref table dim_Driver
 ref table dim_Constructor

@@ -2,39 +2,39 @@ table _measures
 	lineageTag: 89cda754-ee4b-44b9-898c-13804231b087
 
 	measure Races = DISTINCTCOUNT ( fact_Results[RaceKey] )
-		formatString: 0
+		formatString: #,0
 		lineageTag: d43fcb4e-f6b9-4221-a8df-4766f7f132e8
 
 	measure Entries = COUNTROWS ( fact_Results )
-		formatString: 0
+		formatString: #,0
 		lineageTag: a87d5571-8717-46c0-b7ff-241b312870e8
 
 	measure Points = SUM ( fact_Results[points] )
-		formatString: 0
+		formatString: #,0.0
 		lineageTag: f2f8be14-d962-4f76-8f13-7e6880028ac3
 
 	measure Wins = CALCULATE ( [Entries], fact_Results[position] = 1 )
-		formatString: 0
+		formatString: #,0
 		lineageTag: d807d5b6-6dd5-46fd-8de9-ad36dd6c109a
 
 	measure Podiums = CALCULATE ( [Entries], fact_Results[position] <= 3 )
-		formatString: 0
+		formatString: #,0
 		lineageTag: faa9dbe6-3e03-474d-af0e-07409b49bd67
 
 	measure 'Front Row Starts' = CALCULATE ( [Entries], fact_Results[grid] IN { 1, 2 } )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 7df65f62-7d14-4a3b-abae-5b810b591cd5
 
 	measure DNFs = CALCULATE ( [Entries], fact_Results[StatusGroup] = "DNF/Other" )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3960e8fa-13ca-4ff8-9ee3-d7ece9c45d67
 
 	measure 'DNF %' = DIVIDE ( [DNFs], [Entries] )
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		lineageTag: 984e9b62-0db3-4ce1-8919-d5ae29928a9c
 
 	measure 'Win %' = DIVIDE ( [Wins], [Entries] )
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		lineageTag: f0cab9df-8dae-4613-bbbc-313f08943dbe
 
 	measure 'Avg Finish' =
@@ -43,7 +43,7 @@ table _measures
 			    AVERAGE ( fact_Results[position] ),
 			    fact_Results[StatusGroup] <> "DNF/Other"
 			)
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: d551c21c-ccd6-497b-bc61-cb54d7fa0c88
 
 	measure 'Positions Gained' =
@@ -56,7 +56,7 @@ table _measures
 			    ),
 			    fact_Results[grid] - fact_Results[position]
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 147257ee-adb2-430e-b61e-61b1a92defe7
 
 	measure 'Cumulative Points' =
@@ -67,23 +67,23 @@ table _measures
 			        [Points],
 			        FILTER ( ALL ( dim_Race[round] ), dim_Race[round] <= CurRound )
 			    )
-		formatString: 0
+		formatString: #,0.0
 		lineageTag: d49b1ed9-a3b1-426a-bf2b-c037a7ed7a76
 
 	measure 'Sprint Points' = SUM ( fact_Sprints[points] )
-		formatString: 0
+		formatString: #,0.0
 		lineageTag: bbd40ec8-e969-4e28-98d5-cc629329673f
 
 	measure 'Total Points' = [Points] + [Sprint Points]
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: 23df35f7-6db7-489f-8a72-8c938a36814d
 
 	measure Poles = CALCULATE ( COUNTROWS ( fact_Qualifying ), fact_Qualifying[QualiPos] = 1 )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 126f99dc-c0c1-4a2f-997e-bfe06e03e805
 
 	measure 'Avg Quali Position' = AVERAGE ( fact_Qualifying[QualiPos] )
-		formatString: 0.00
+		formatString: #,0.0
 		lineageTag: 3f716b6e-b7ce-44ab-9d8d-8b748fd98fe3
 
 	measure 'Quali Pos Gained' =
@@ -103,7 +103,7 @@ table _measures
 			    RETURN
 			        IF ( NOT ISBLANK ( q ), q - fact_Results[position] )
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 5a0a2963-595c-4a89-89cf-e0bc67ca2e26
 
 	measure 'Avg Quali Pos Gained' =
@@ -123,7 +123,7 @@ table _measures
 			    RETURN
 			        IF ( NOT ISBLANK ( q ), q - fact_Results[position] )
 			)
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: 727518a7-f7f6-4b01-a4b4-390e7bfaed7a
 
 	measure 'Avg Grid Drop' =
@@ -139,7 +139,7 @@ table _measures
 			    RETURN
 			        IF ( NOT ISBLANK ( q ), fact_Results[grid] - q )
 			)
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: e2b76953-8877-4c24-8204-5e5854d9e2a1
 
 	measure 'A Points' =
@@ -194,7 +194,7 @@ table _measures
 			
 			SUMX ( VALUES ( dim_Race[RaceKey] ),
 			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ), 1, 0 ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 59747dd6-5c2e-4d71-ba63-587b844a2cbf
 
 	measure 'A Ahead in Race' =
@@ -235,7 +235,7 @@ table _measures
 		changedProperty = IsHidden
 
 	measure 'Leader Points' = MAXX ( VALUES ( dim_Driver[DriverName] ), [Total Points] )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: 333e7956-7ab0-4878-a717-8ff8fa9d1c5a
 
 	measure 'Leader Gap' =
@@ -244,7 +244,7 @@ table _measures
 			VAR p1 = MAXX ( t, [@p] )
 			VAR p2 = MINX ( TOPN ( 2, t, [@p], DESC ), [@p] )
 			RETURN p1 - p2
-		formatString: 0
+		formatString: #,0.0
 		isHidden
 		lineageTag: ccc86f4d-2f1d-4f12-867c-2c24d7a777df
 
@@ -255,11 +255,11 @@ table _measures
 	measure 'Race Winners' =
 			
 			CALCULATE ( DISTINCTCOUNT ( fact_Results[driverId] ), fact_Results[position] = 1 )
-		formatString: 0
+		formatString: #,0
 		lineageTag: aeae4f36-db52-4161-a531-41eb6a793004
 
 	measure 'Rounds Total' = COUNTROWS ( dim_Race )
-		formatString: 0
+		formatString: #,0
 		lineageTag: e1086c7f-4112-41d7-b717-8d860e1f0260
 
 	measure 'Page Title' = "SEASON OVERVIEW  ·  " & SELECTEDVALUE ( dim_Race[season], "ALL SEASONS" )
@@ -351,11 +351,11 @@ table _measures
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 50766029-2373-4174-bf25-46e914a081a0
 
 	measure 'Pole Win %' = DIVIDE ( [Pole Conversions], [Poles] )
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		lineageTag: 268a1a33-77d1-44d1-ade0-3a9ce1f054ff
 
 	measure 'Pole Win Text' = [Pole Conversions] & " of " & [Poles] & " poles won"
@@ -424,7 +424,7 @@ table _measures
 	measure 'Avg Gained 5+ Races' =
 			
 			IF ( [Races] > 4, [Avg Quali Pos Gained] )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: 9f583608-28ec-4422-85a1-4dac59a42e80
 
 	measure 'Page Title 3' =
