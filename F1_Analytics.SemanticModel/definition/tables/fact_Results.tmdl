@@ -66,7 +66,7 @@ table fact_Results
 		annotation SummarizationSetBy = User
 
 	column points
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: 0.0
 		lineageTag: 988391bd-e2d6-420a-8e35-f0abb63e1fc9
@@ -126,9 +126,10 @@ table fact_Results
 				        else "DNF/Other", type text),
 				    Keep = Table.SelectColumns(AddGroup,
 				        {"RaceKey", "driverId", "constructorId", "number", "grid", "position",
-				         "points", "laps", "fastestLapRank", "StatusText", "StatusGroup"})
+				         "points", "laps", "fastestLapRank", "StatusText", "StatusGroup"}),
+				    #"Changed Type" = Table.TransformColumnTypes(Keep,{{"points", Currency.Type}})
 				in
-				    Keep
+				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 

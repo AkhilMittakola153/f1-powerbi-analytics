@@ -145,49 +145,49 @@ table _measures
 	measure 'A Points' =
 			
 			CALCULATE ( [Total Points], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: eed4b83f-0b40-4793-a9c5-7b0ee112f39e
 
 	measure 'B Points' =
 			
 			CALCULATE ( [Total Points], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: c6f4bfa7-0bee-465d-89f3-a37172e0239a
 
 	measure 'A Wins' =
 			
 			CALCULATE ( [Wins], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 8b305e71-f0e2-4b2c-b76a-030f9e0753eb
 
 	measure 'B Wins' =
 			
 			CALCULATE ( [Wins], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 7500de71-c791-4c87-8dce-ce85ebd8e64e
 
 	measure 'A Race Pos' =
 			
 			CALCULATE ( MIN ( fact_Results[position] ), TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: adea38ba-97b4-4eba-8007-859d06e0dbdc
 
 	measure 'B Race Pos' =
 			
 			CALCULATE ( MIN ( fact_Results[position] ), TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 280c8b62-ac7a-42c8-9985-800b26a0de3d
 
 	measure 'A Quali Pos' =
 			
 			CALCULATE ( MIN ( fact_Qualifying[QualiPos] ), TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3fc0fe3c-284c-4a79-b4f8-df429975fa47
 
 	measure 'B Quali Pos' =
 			
 			CALCULATE ( MIN ( fact_Qualifying[QualiPos] ), TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: fec9b07f-f168-4794-852b-6b3be653b121
 
 	measure 'Races Together' =
@@ -201,28 +201,28 @@ table _measures
 			
 			SUMX ( VALUES ( dim_Race[RaceKey] ),
 			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ) && [A Race Pos] < [B Race Pos], 1, 0 ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 8abcb3b0-d37e-4208-b671-843591c019e8
 
 	measure 'B Ahead in Race' =
 			
 			SUMX ( VALUES ( dim_Race[RaceKey] ),
 			    IF ( NOT ISBLANK ( [A Race Pos] ) && NOT ISBLANK ( [B Race Pos] ) && [B Race Pos] < [A Race Pos], 1, 0 ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 6e0eb23e-7e9b-4e8f-b2df-6152212c525a
 
 	measure 'A Ahead in Quali' =
 			
 			SUMX ( VALUES ( dim_Race[RaceKey] ),
 			    IF ( NOT ISBLANK ( [A Quali Pos] ) && NOT ISBLANK ( [B Quali Pos] ) && [A Quali Pos] < [B Quali Pos], 1, 0 ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3288b0f4-23e5-4706-9cc2-6d407d813be4
 
 	measure 'B Ahead in Quali' =
 			
 			SUMX ( VALUES ( dim_Race[RaceKey] ),
 			    IF ( NOT ISBLANK ( [A Quali Pos] ) && NOT ISBLANK ( [B Quali Pos] ) && [B Quali Pos] < [A Quali Pos], 1, 0 ) )
-		formatString: 0
+		formatString: #,0
 		lineageTag: c2f47be2-f7af-4933-93c0-e3b7d0958c7d
 
 	measure Leader =
@@ -497,7 +497,7 @@ table _measures
 			        dim_Race[RaceKey] <= maxKey,
 			        TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] )
 			    )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: d0b142ff-7d85-4640-943b-0dd481ce386d
 
 	measure 'B Cumulative Points' =
@@ -512,7 +512,7 @@ table _measures
 			        dim_Race[RaceKey] <= maxKey,
 			        TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] )
 			    )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: bd8a63a1-6df1-42a0-919e-b61f0988b526
 
 	measure 'H2H Wins Lead' =
@@ -527,19 +527,19 @@ table _measures
 		changedProperty = IsHidden
 
 	measure 'A Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: f9f0ab1a-4cf3-40b2-be6e-db0db8233643
 
 	measure 'B Avg Finish' = CALCULATE ( [Avg Finish], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: 72adbe03-932e-4e10-a405-7f92edcf9486
 
 	measure 'A Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverA[Driver A] ), dim_Driver[DriverName] ) )
-		formatString: 0.00
+		formatString: #,0.0
 		lineageTag: 1ab404a1-d8d7-4de0-a1e3-80ebe6ac548b
 
 	measure 'B Avg Quali' = CALCULATE ( [Avg Quali Position], TREATAS ( VALUES ( DriverB[Driver B] ), dim_Driver[DriverName] ) )
-		formatString: 0.00
+		formatString: #,0.0
 		lineageTag: 45042380-2ede-4b26-9cd2-dcc6ad06df64
 
 	partition _measures = m

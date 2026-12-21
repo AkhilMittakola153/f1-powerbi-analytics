@@ -54,7 +54,7 @@ table fact_Sprints
 		annotation SummarizationSetBy = User
 
 	column points
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: 0.0
 		lineageTag: c779c3e6-b659-4b69-92f0-f479ca149d30
@@ -83,9 +83,10 @@ table fact_Sprints
 				        each if [detail] <> null then [detail] else [status], type text),
 				    Keep = Table.SelectColumns(AddStatus,
 				        {"RaceKey", "driverId", "constructorId", "grid", "position",
-				         "points", "StatusText"})
+				         "points", "StatusText"}),
+				    #"Changed Type" = Table.TransformColumnTypes(Keep,{{"points", Currency.Type}})
 				in
-				    Keep
+				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 
