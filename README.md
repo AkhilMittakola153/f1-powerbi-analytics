@@ -131,6 +131,28 @@ Row counts: `hist_Results` 25,873 · `fact_Sprints` 612 · `api_Races` 23 (2026)
 
 ---
 
+## Model quality: Best Practice Analyzer
+
+Every push that touches the model runs Tabular Editor 2's Best Practice Analyzer
+against the TMDL in GitHub Actions (`.github/workflows/bpa.yml`), using Microsoft's
+standard ruleset (`bpa/BPARules.json`). The run **fails on any error-level rule**.
+
+**Status:** 0 errors. Remaining warnings are deliberate:
+
+| Rule | Why it is accepted |
+|---|---|
+| Floating point: `dim_Race[lat]`, `[long]` | Map coordinates |
+| Model should have a date table | Time axis is season and round, not calendar dates |
+| Minimize Power Query transformations | Results are assembled by joining the Jolpica dump tables |
+| Reduce calculated tables / ensure relationships (`DriverA`, `DriverB`, `_Measures`) | Disconnected head-to-head pickers and the measures table, by design |
+| Remove unnecessary measures (text and colour helpers) | Used by report visuals, which BPA cannot see; hidden from the field list |
+| Hide fact table columns: `dim_Race[season]`, `[round]` | Slicer and axis fields |
+| Relationship columns should be integer | Source keys are Jolpica text IDs |
+
+**Ruleset change:** `INTEGER_FORMATTING` skips measures with no format string
+(text measures). Numeric measures without a format are still caught as errors by
+"Provide format string for measures".
+
 ## Known limitations
 
 - **Qualifying from 2006 only.** Pre-2006 qualifying sessions in the dump are mostly empty, so race grid is used before then.
@@ -179,6 +201,7 @@ theme/F1Dark.json
 | Validation | Points, wins and poles checked against the API and Wikipedia |
 | UI v1 | F1 Dark theme, 3 report pages |
 | UI v2 (Dec 2026) | 1920 × 1080 canvas, left filter panel, dynamic page title, 4 KPI cards with context labels, team colours from data, neutral line palette, theme overrides for slicers, tables and shapes |
+| CI (Dec 2026) | BPA GitHub Action, error gate and badge; formats, hidden keys, IsAvailableInMdx, primary keys, fixed decimal points |
 
 ## Roadmap
 
