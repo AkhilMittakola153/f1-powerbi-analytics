@@ -4,6 +4,8 @@ table dim_Driver
 	column driverId
 		dataType: string
 		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: e6910707-dcb8-4cdd-8c5c-f73e7e596150
 		summarizeBy: none
 		sourceColumn: driverId

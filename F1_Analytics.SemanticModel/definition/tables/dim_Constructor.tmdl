@@ -4,6 +4,8 @@ table dim_Constructor
 	column constructorId
 		dataType: string
 		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: 3103a5f7-8d9d-4e87-9234-4b98c2ab181c
 		summarizeBy: none
 		sourceColumn: constructorId

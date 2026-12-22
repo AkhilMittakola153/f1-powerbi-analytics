@@ -5,6 +5,7 @@ table fact_Results
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 3cd9565e-b453-4a79-a240-a335b7b43d23
 		summarizeBy: none
 		sourceColumn: RaceKey
@@ -16,6 +17,7 @@ table fact_Results
 	column driverId
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: a080c499-fb6f-493d-b955-ee21cc5839c3
 		summarizeBy: none
 		sourceColumn: driverId
@@ -27,6 +29,7 @@ table fact_Results
 	column constructorId
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: dde58a7d-b435-4e51-846a-372d65424e93
 		summarizeBy: none
 		sourceColumn: constructorId
@@ -57,6 +60,7 @@ table fact_Results
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: ee93f54b-3ab9-49a7-86aa-8a46b62fabd7
 		summarizeBy: none
 		sourceColumn: position
@@ -69,6 +73,7 @@ table fact_Results
 		dataType: decimal
 		isHidden
 		formatString: 0.0
+		isAvailableInMdx: false
 		lineageTag: 988391bd-e2d6-420a-8e35-f0abb63e1fc9
 		summarizeBy: none
 		sourceColumn: points

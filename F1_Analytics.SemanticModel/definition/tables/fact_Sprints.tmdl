@@ -5,6 +5,7 @@ table fact_Sprints
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: da85c08f-c0e6-471a-b457-ee05e5a3937d
 		summarizeBy: none
 		sourceColumn: RaceKey
@@ -16,6 +17,7 @@ table fact_Sprints
 	column driverId
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: ea18e8c6-9395-4c41-9832-6dd592c87c76
 		summarizeBy: none
 		sourceColumn: driverId
@@ -27,6 +29,7 @@ table fact_Sprints
 	column constructorId
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: 8ba91a02-0bdd-454d-b906-641e6f64a3b0
 		summarizeBy: none
 		sourceColumn: constructorId
@@ -57,6 +60,7 @@ table fact_Sprints
 		dataType: decimal
 		isHidden
 		formatString: 0.0
+		isAvailableInMdx: false
 		lineageTag: c779c3e6-b659-4b69-92f0-f479ca149d30
 		summarizeBy: none
 		sourceColumn: points

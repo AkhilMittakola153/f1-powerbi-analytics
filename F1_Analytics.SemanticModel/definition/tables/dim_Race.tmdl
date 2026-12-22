@@ -104,7 +104,9 @@ table dim_Race
 	column RaceKey
 		dataType: int64
 		isHidden
+		isKey
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 9d962c04-186a-4125-8154-15ef809264f9
 		summarizeBy: none
 		sourceColumn: RaceKey
